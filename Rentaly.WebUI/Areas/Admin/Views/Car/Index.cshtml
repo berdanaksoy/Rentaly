@@ -1,11 +1,76 @@
 ﻿@model List<ResultCarDto>
 @{
     ViewBag.PageTitle = "Araç Listesi";
+    var filter = ViewBag.Filter as CarFilterDto ?? new CarFilterDto();
 }
+
+<div class="card p-4 mb-3">
+    <form asp-action="Index" method="get">
+        <div class="row g-3">
+            <div class="col-lg-6 col-md-12">
+                <label class="form-label">Ara</label>
+                <input name="SearchTerm" value="@filter.SearchTerm" class="form-control"
+                       placeholder="Plaka, marka veya model" />
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Marka</label>
+                <select name="BrandId" asp-items="@(new SelectList(ViewBag.FilterBrands, "Value", "Text", filter.BrandId))"
+                        class="form-select">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Kategori</label>
+                <select name="CategoryId" asp-items="@(new SelectList(ViewBag.FilterCategories, "Value", "Text", filter.CategoryId))"
+                        class="form-select">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1 align-items-end">
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Şube</label>
+                <select name="BranchId" asp-items="@(new SelectList(ViewBag.FilterBranches, "Value", "Text", filter.BranchId))"
+                        class="form-select">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label class="form-label">Durum</label>
+                <select name="IsActive" class="form-select">
+                    <option value="">Tümü</option>
+                    <option value="true" selected="@(filter.IsActive == true)">Aktif</option>
+                    <option value="false" selected="@(filter.IsActive == false)">Pasif</option>
+                </select>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <label class="form-label">Fiyat aralığı (₺)</label>
+                <div class="input-group">
+                    <input name="MinPrice" value="@filter.MinPrice" type="number" step="0.01"
+                           class="form-control" placeholder="Min" />
+                    <input name="MaxPrice" value="@filter.MaxPrice" type="number" step="0.01"
+                           class="form-control" placeholder="Max" />
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">
+                    <i class="fa-solid fa-filter me-1"></i> Filtrele
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+            </div>
+        </div>
+    </form>
+</div>
 
 <div class="card p-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h5 class="mb-0">Araçlar</h5>
+        <h5 class="mb-0">Araçlar <span class="text-muted small">(@Model.Count kayıt)</span></h5>
         <a asp-action="CreateCar" class="btn btn-primary">
             <i class="fa-solid fa-plus me-1"></i> Yeni Araç
         </a>

@@ -3,6 +3,7 @@ using FluentValidation;
 using Rentaly.BusinessLayer.Abstract;
 using Rentaly.BusinessLayer.Exceptions;
 using Rentaly.DataAccessLayer.Abstract;
+using Rentaly.DataAccessLayer.Filters;
 using Rentaly.DataAccessLayer.UnitOfWorkDesignPattern;
 using Rentaly.DtoLayer.CarDtos;
 using Rentaly.EntityLayer.Entities;
@@ -45,12 +46,6 @@ namespace Rentaly.BusinessLayer.Concrete
             return _mapper.Map<GetCarByIdDto>(value);
         }
 
-        public async Task<List<ResultCarDto>> TGetListAsync()
-        {
-            var values = await _carDal.GetListWithRelationsAsync();
-            return _mapper.Map<List<ResultCarDto>>(values);
-        }
-
         public async Task TInsertAsync(CreateCarDto dto)
         {
             dto.PlateNumber = NormalizePlate(dto.PlateNumber);
@@ -77,6 +72,13 @@ namespace Rentaly.BusinessLayer.Concrete
 
             _mapper.Map(dto, value);
             await SaveAsync();
+        }
+
+        public async Task<List<ResultCarDto>> TGetFilteredListAsync(CarFilterDto filterDto)
+        {
+            var filter = _mapper.Map<CarFilter>(filterDto);
+            var values = await _carDal.GetFilteredListAsync(filter);
+            return _mapper.Map<List<ResultCarDto>>(values);
         }
 
         private static string NormalizePlate(string? plate)

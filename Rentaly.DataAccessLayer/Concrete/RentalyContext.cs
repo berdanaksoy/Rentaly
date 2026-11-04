@@ -18,7 +18,7 @@ namespace Rentaly.DataAccessLayer.Concrete
         public DbSet<Rental> Rentals { get; set; }
 
         public DbSet<Process> Processes { get; set; }
-        public DbSet<OurFuture> OurFutures { get; set; }
+        public DbSet<OurFeature> OurFeatures { get; set; }
         public DbSet<About> Abouts { get; set; }
         public DbSet<Award> Awards { get; set; }
         public DbSet<Testimonial> Testimonials { get; set; }

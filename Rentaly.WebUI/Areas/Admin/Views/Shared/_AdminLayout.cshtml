@@ -97,10 +97,45 @@
             </a>
 
             <div class="menu-label">Site İçeriği</div>
-            <a href="#" class="nav-link">
-                <span class="nav-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <span class="link-text">Ana Sayfa Bölümleri</span>
-            </a>
+            <div class="has-submenu" id="contentMenu">
+                <div class="nav-link" onclick="toggleSubmenu('contentSubmenu', 'contentMenu')">
+                    <span class="nav-icon"><i class="fa-solid fa-file-lines"></i></span>
+                    <span class="link-text">Ana Sayfa Bölümleri</span>
+                    <i class="fa-solid fa-chevron-right submenu-arrow ms-auto"></i>
+                </div>
+                <div class="submenu" id="contentSubmenu">
+                    <a asp-area="Admin" asp-controller="About" asp-action="Index"
+                       class="nav-link @(currentController == "About" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-chart-simple"></i></span>
+                        <span class="link-text">Hakkımızda</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Process" asp-action="Index"
+                       class="nav-link @(currentController == "Process" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-list-ol"></i></span>
+                        <span class="link-text">İşleyiş</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="OurFeature" asp-action="Index"
+                       class="nav-link @(currentController == "OurFeature" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-star"></i></span>
+                        <span class="link-text">Özelliklerimiz</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Award" asp-action="Index"
+                       class="nav-link @(currentController == "Award" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span>
+                        <span class="link-text">Ödüller</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Testimonial" asp-action="Index"
+                       class="nav-link @(currentController == "Testimonial" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-quote-left"></i></span>
+                        <span class="link-text">Yorumlar</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Faq" asp-action="Index"
+                       class="nav-link @(currentController == "Faq" ? "active" : "")">
+                        <span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span>
+                        <span class="link-text">SSS</span>
+                    </a>
+                </div>
+            </div>
         </nav>
 
         <div class="sidebar-footer">

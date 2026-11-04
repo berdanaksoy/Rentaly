@@ -1,0 +1,68 @@
+﻿@model UpdateAboutDto
+@{
+    ViewBag.PageTitle = "Hakkımızda Düzenle";
+}
+
+<div class="card p-4">
+    <h5 class="mb-4">Hakkımızda Bölümünü Düzenle</h5>
+
+    <form asp-action="UpdateAbout" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <input type="hidden" asp-for="AboutId" />
+
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Title" class="form-label">Başlık</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Description" class="form-label">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="ImageUrl" class="form-label">Görsel Adresi</label>
+                <input asp-for="ImageUrl" class="form-control" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <h6 class="text-muted small mb-3">İstatistikler</h6>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label asp-for="CompletedOrderCount" class="form-label">Tamamlanan Kiralama</label>
+                <input asp-for="CompletedOrderCount" type="number" min="0" class="form-control" />
+                <span asp-validation-for="CompletedOrderCount" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="HappyCustomerCount" class="form-label">Mutlu Müşteri</label>
+                <input asp-for="HappyCustomerCount" type="number" min="0" class="form-control" />
+                <span asp-validation-for="HappyCustomerCount" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="CarCount" class="form-label">Araç Filosu</label>
+                <input asp-for="CarCount" type="number" min="0" class="form-control" />
+                <span asp-validation-for="CarCount" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="YearsOfExperience" class="form-label">Yıllık Deneyim</label>
+                <input asp-for="YearsOfExperience" type="number" min="0" max="100" class="form-control" />
+                <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+        </div>
+    </form>
+</div>

@@ -23,6 +23,13 @@
 
 	<ItemGroup>
 		<Folder Include="Areas\Admin\Models\" />
+		<Folder Include="Models\" />
+		<Folder Include="Views\Customer\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\assets\fonts\et-line-font\.DS_Store" />
+	  <None Include="wwwroot\assets\fonts\et-line-font\fonts\.DS_Store" />
 	</ItemGroup>
 
 	<ItemGroup>

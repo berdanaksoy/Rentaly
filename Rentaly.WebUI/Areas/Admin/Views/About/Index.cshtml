@@ -1,0 +1,73 @@
+﻿@model ResultAboutDto
+@{
+    ViewBag.PageTitle = "Hakkımızda Yönetimi";
+}
+
+<div class="alert alert-info d-flex align-items-center gap-2 mb-3">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>Bu bölümde yalnızca tek bir kayıt bulunur. Mevcut kaydı düzenleyebilirsiniz.</span>
+</div>
+
+@if (Model is null)
+{
+    <div class="card p-4">
+        <p class="text-muted mb-0">
+            Hakkımızda kaydı bulunamadı. Veritabanına bir kayıt eklenmesi gerekiyor.
+        </p>
+    </div>
+}
+else
+{
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <h5 class="mb-0">Hakkımızda Bölümü</h5>
+            <a asp-action="UpdateAbout" class="btn btn-primary">
+                <i class="fa-solid fa-pen me-1"></i> Düzenle
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-5">
+                <img src="@Model.ImageUrl" alt="Hakkımızda" class="img-fluid rounded" />
+            </div>
+
+            <div class="col-md-7">
+                <h6 class="text-muted small">Başlık</h6>
+                <p class="fw-medium">@Model.Title</p>
+
+                <h6 class="text-muted small">Açıklama</h6>
+                <p class="text-muted">@Model.Description</p>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <h6 class="text-muted small mb-3">İstatistikler</h6>
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="border rounded p-3">
+                    <div class="h4 mb-0">@Model.CompletedOrderCount</div>
+                    <small class="text-muted">Tamamlanan Kiralama</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="border rounded p-3">
+                    <div class="h4 mb-0">@Model.HappyCustomerCount</div>
+                    <small class="text-muted">Mutlu Müşteri</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="border rounded p-3">
+                    <div class="h4 mb-0">@Model.CarCount</div>
+                    <small class="text-muted">Araç Filosu</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="border rounded p-3">
+                    <div class="h4 mb-0">@Model.YearsOfExperience</div>
+                    <small class="text-muted">Yıllık Deneyim</small>
+                </div>
+            </div>
+        </div>
+    </div>
+}

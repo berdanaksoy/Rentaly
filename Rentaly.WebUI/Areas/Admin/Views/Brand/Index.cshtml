@@ -36,16 +36,13 @@
                                 <a asp-action="UpdateBrand" asp-route-id="@item.BrandId"
                                    class="btn btn-sm btn-outline-primary">Düzenle</a>
 
-                                <form asp-action="DeleteBrand" asp-route-id="@item.BrandId"
-                                      method="post" class="d-inline">
-                                    <button type="button" class="btn btn-sm btn-outline-danger"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#confirmDeleteModal"
-                                            data-delete-url="@Url.Action("DeleteBrand", "Brand", new { area = "Admin", id = item.BrandId })"
-                                            data-item-name="@item.BrandName">
-                                        Sil
-                                    </button>
-                                </form>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#confirmDeleteModal"
+                                        data-delete-url="@Url.Action("DeleteBrand", "Brand", new { area = "Admin", id = item.BrandId })"
+                                        data-item-name="@item.BrandName">
+                                    Sil
+                                </button>
                             </td>
                         </tr>
                     }

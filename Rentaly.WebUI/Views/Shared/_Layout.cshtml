@@ -1,50 +1,141 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Rentaly.WebUI</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Rentaly.WebUI.styles.css" asp-append-version="true" />
+    <title>@ViewBag.PageTitle - Rentaly</title>
+    <link rel="icon" href="~/assets/images/icon.png" type="image/gif" sizes="16x16">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <link href="~/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" id="bootstrap">
+    <link href="~/assets/css/mdb.min.css" rel="stylesheet" type="text/css" id="mdb">
+    <link href="~/assets/css/plugins.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/css/style.css" rel="stylesheet" type="text/css">
+    <link href="~/assets/css/coloring.css" rel="stylesheet" type="text/css">
+    <link id="colors" href="~/assets/css/colors/scheme-01.css" rel="stylesheet" type="text/css">
+
+    @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Rentaly.WebUI</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+    <div id="wrapper">
+        <div id="de-preloader"></div>
+
+        <header class="transparent scroll-light has-topbar">
+            <div id="topbar" class="topbar-dark text-light">
+                <div class="container">
+                    <div class="topbar-left xs-hide">
+                        <div class="topbar-widget">
+                            <div class="topbar-widget"><a href="#"><i class="fa fa-phone"></i>+90 322 333 92 96</a></div>
+                            <div class="topbar-widget"><a href="#"><i class="fa fa-envelope"></i>iletisim@rentaly.com</a></div>
+                            <div class="topbar-widget"><a href="#"><i class="fa fa-clock-o"></i>Pzt - Cum 08.00 - 18.00</a></div>
+                        </div>
+                    </div>
+                    <div class="topbar-right">
+                        <div class="social-icons">
+                            <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
+                            <a href="#"><i class="fa fa-instagram fa-lg"></i></a>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="de-flex sm-pt10">
+                            <div class="de-flex-col">
+                                <div class="de-flex-col">
+                                    <div id="logo">
+                                        <a asp-controller="Home" asp-action="Index">
+                                            <img class="logo-1" src="~/assets/images/logo-light.png" alt="Rentaly">
+                                            <img class="logo-2" src="~/assets/images/logo.png" alt="Rentaly">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="de-flex-col header-col-mid">
+                                <ul id="mainmenu">
+                                    <li><a class="menu-item" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                                    <li><a class="menu-item" asp-controller="Car" asp-action="Index">Araçlar</a></li>
+                                    <li><a class="menu-item" asp-controller="Booking" asp-action="Index">Rezervasyon</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="de-flex-col">
+                                <div class="menu_side_area">
+                                    <a asp-controller="Booking" asp-action="Index" class="btn-main">Hemen Kirala</a>
+                                    <span id="menu-btn"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="no-bottom no-top" id="content">
+            <div id="top"></div>
             @RenderBody()
-        </main>
+        </div>
+
+        <a href="#" id="back-to-top"></a>
+
+        <footer class="text-light">
+            <div class="container">
+                <div class="row g-custom-x">
+                    <div class="col-lg-4">
+                        <div class="widget">
+                            <h5>Rentaly Hakkında</h5>
+                            <p>Kaliteyi uygun fiyatla buluşturuyoruz. Bakımlı araç filomuz ve kolay rezervasyon sürecimizle yolculuğunuzu zahmetsiz hale getiriyoruz.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="widget">
+                            <h5>İletişim</h5>
+                            <address class="s1">
+                                <span><i class="id-color fa fa-map-marker fa-lg"></i>Ziyapaşa Bulvarı No 1, Adana</span>
+                                <span><i class="id-color fa fa-phone fa-lg"></i>+90 322 333 92 96</span>
+                                <span><i class="id-color fa fa-envelope-o fa-lg"></i><a href="mailto:iletisim@rentaly.com">iletisim@rentaly.com</a></span>
+                            </address>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="widget">
+                            <h5>Sosyal Medya</h5>
+                            <div class="social-icons">
+                                <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
+                                <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
+                                <a href="#"><i class="fa fa-instagram fa-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subfooter">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="de-flex">
+                                <div class="de-flex-col">
+                                    <a asp-controller="Home" asp-action="Index">© 2026 Rentaly</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Rentaly.WebUI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/assets/js/plugins.js"></script>
+    <script src="~/assets/js/designesia.js"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -44,6 +44,24 @@ namespace Rentaly.BusinessLayer.Container
             services.AddScoped<IRentalDal, EFRentalDal>();
             services.AddScoped<IRentalService, RentalManager>();
 
+            services.AddScoped<IFaqDal, EFFaqDal>();
+            services.AddScoped<IFaqService, FaqManager>();
+
+            services.AddScoped<IProcessDal, EFProcessDal>();
+            services.AddScoped<IProcessService, ProcessManager>();
+
+            services.AddScoped<IOurFeatureDal, EFOurFeatureDal>();
+            services.AddScoped<IOurFeatureService, OurFeatureManager>();
+
+            services.AddScoped<IAwardDal, EFAwardDal>();
+            services.AddScoped<IAwardService, AwardManager>();
+
+            services.AddScoped<ITestimonialDal, EFTestimonialDal>();
+            services.AddScoped<ITestimonialService, TestimonialManager>();
+
+            services.AddScoped<IAboutDal, EFAboutDal>();
+            services.AddScoped<IAboutService, AboutManager>();
+
             services.AddAutoMapper(typeof(GeneralMapping).Assembly);
 
             services.AddValidatorsFromAssembly(typeof(GeneralMapping).Assembly);

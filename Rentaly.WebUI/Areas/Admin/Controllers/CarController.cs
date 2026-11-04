@@ -15,23 +15,33 @@ namespace Rentaly.WebUI.Areas.Admin.Controllers
         private readonly ICarService _carService;
         private readonly ICarModelService _carModelService;
         private readonly IBranchService _branchService;
+        private readonly IBrandService _brandService;
+        private readonly ICategoryService _categoryService;
         private readonly IMapper _mapper;
 
         public CarController(
             ICarService carService,
             ICarModelService carModelService,
             IBranchService branchService,
+            IBrandService brandService,
+            ICategoryService categoryService,
             IMapper mapper)
         {
             _carService = carService;
             _carModelService = carModelService;
             _branchService = branchService;
+            _brandService = brandService;
+            _categoryService = categoryService;
             _mapper = mapper;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CarFilterDto filter)
         {
-            var values = await _carService.TGetListAsync();
+            var values = await _carService.TGetFilteredListAsync(filter);
+
+            await LoadFilterListsAsync();
+            ViewBag.Filter = filter;
+
             return View(values);
         }
 
@@ -130,6 +140,17 @@ namespace Rentaly.WebUI.Areas.Admin.Controllers
             ViewBag.Branches = new SelectList(branches, "BranchId", "BranchName");
             ViewBag.FuelTypes = EnumHelper.ToSelectList<FuelType>();
             ViewBag.Transmissions = EnumHelper.ToSelectList<TransmissionType>();
+        }
+
+        private async Task LoadFilterListsAsync()
+        {
+            var brands = await _brandService.TGetListAsync();
+            var categories = await _categoryService.TGetListAsync();
+            var branches = await _branchService.TGetListAsync();
+
+            ViewBag.FilterBrands = new SelectList(brands, "BrandId", "BrandName");
+            ViewBag.FilterCategories = new SelectList(categories, "CategoryId", "CategoryName");
+            ViewBag.FilterBranches = new SelectList(branches, "BranchId", "BranchName");
         }
     }
 }
