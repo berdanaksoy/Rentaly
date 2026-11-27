@@ -14,8 +14,10 @@ namespace Rentaly.WebUI.ViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            var values = await _aboutService.TGetAsync();
-            return View(values);
+            var value = await _aboutService.TGetAsync();
+            if (value is null)
+                return Content(string.Empty);
+            return View(value);
         }
     }
 }
