@@ -1,0 +1,48 @@
+﻿@using Rentaly.DtoLayer.OurFeatureDtos
+@model List<ResultOurFeatureDto>
+
+@{
+    var leftCount = (Model.Count + 1) / 2;
+}
+
+<section aria-label="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 text-center">
+                <h2>Ayrıcalıklarımız</h2>
+                <p>Konfor, güvenlik ve kolaylığı bir araya getiren hizmetlerimizle yolculuğunuz daha keyifli.</p>
+                <div class="spacer-20"></div>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            @for (var i = 0; i < leftCount; i++)
+            {
+                var item = Model[i];
+                <div class="feature-left box-icon s2 p-small mb20 wow fadeInRight" style="--row: @(i + 1)" data-wow-delay="@(500 + i * 250)ms">
+                    <i class="fa bg-color @item.IconClass"></i>
+                    <div class="d-inner">
+                        <h4>@item.Title</h4>
+                        @item.Description
+                    </div>
+                </div>
+            }
+
+            <div class="feature-image" style="--rows: @leftCount">
+                <img src="~/assets/images/misc/car.png" alt="" class="img-fluid wow fadeInUp">
+            </div>
+
+            @for (var i = leftCount; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <div class="feature-right box-icon s2 d-invert p-small mb20 wow fadeInLeft" style="--row: @(i - leftCount + 1)" data-wow-delay="@(500 + i * 250)ms">
+                    <i class="fa bg-color @item.IconClass"></i>
+                    <div class="d-inner">
+                        <h4>@item.Title</h4>
+                        @item.Description
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

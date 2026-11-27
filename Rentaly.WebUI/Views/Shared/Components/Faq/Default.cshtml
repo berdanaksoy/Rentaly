@@ -1,0 +1,37 @@
+﻿@using Rentaly.DtoLayer.FaqDtos
+@model List<ResultFaqDto>
+
+@{
+    var columnSize = (Model.Count + 1) / 2;
+}
+
+<section id="section-faq">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h2>Sık Sorulan Sorular</h2>
+                <div class="spacer-20"></div>
+            </div>
+        </div>
+        <div class="row g-custom-x">
+            @foreach (var column in Model.Chunk(columnSize))
+            {
+                <div class="col-md-6 wow fadeInUp">
+                    <div class="accordion secondary">
+                        <div class="accordion-section">
+                            @foreach (var item in column)
+                            {
+                                <div class="accordion-section-title" data-tab="#faq-@(item.FaqId)">
+                                    @item.Question
+                                </div>
+                                <div class="accordion-section-content" id="faq-@(item.FaqId)">
+                                    <p>@item.Answer</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

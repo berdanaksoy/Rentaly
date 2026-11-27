@@ -1,0 +1,30 @@
+﻿@media (min-width: 992px) {
+    .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        column-gap: 1.5rem;
+        align-items: start;
+    }
+
+        .feature-grid .feature-left {
+            grid-column: 1;
+            grid-row: var(--row);
+        }
+
+        .feature-grid .feature-right {
+            grid-column: 3;
+            grid-row: var(--row);
+        }
+
+        .feature-grid .feature-image {
+            grid-column: 2;
+            grid-row: 1 / span var(--rows);
+            align-self: center;
+        }
+}
+
+#section-testimonials .de-image-text img {
+    width: 100%;
+    aspect-ratio: 500 / 750;
+    object-fit: cover;
+}

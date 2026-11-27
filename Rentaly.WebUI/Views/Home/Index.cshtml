@@ -305,55 +305,7 @@
         </div>
     </section>
 
-    <section aria-label="section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 offset-lg-3 text-center">
-                    <h2>Our Features</h2>
-                    <p>Discover a world of convenience, safety, and customization, paving the way for unforgettable adventures and seamless mobility solutions.</p>
-                    <div class="spacer-20"></div>
-                </div>
-                <div class="clearfix"></div>
-                <div class="col-lg-3">
-                    <div class="box-icon s2 p-small mb20 wow fadeInRight" data-wow-delay=".5s">
-                        <i class="fa bg-color fa-trophy"></i>
-                        <div class="d-inner">
-                            <h4>First class services</h4>
-                            Where luxury meets exceptional care, creating unforgettable moments and exceeding your every expectation.
-                        </div>
-                    </div>
-                    <div class="box-icon s2 p-small mb20 wow fadeInL fadeInRight" data-wow-delay=".75s">
-                        <i class="fa bg-color fa-road"></i>
-                        <div class="d-inner">
-                            <h4>24/7 road assistance</h4>
-                            Reliable support when you need it most, keeping you on the move with confidence and peace of mind.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <img src="~/assets/images/misc/car.png" alt="" class="img-fluid wow fadeInUp">
-                </div>
-
-                <div class="col-lg-3">
-                    <div class="box-icon s2 d-invert p-small mb20 wow fadeInL fadeInLeft" data-wow-delay="1s">
-                        <i class="fa bg-color fa-tag"></i>
-                        <div class="d-inner">
-                            <h4>Quality at Minimum Expense</h4>
-                            Unlocking affordable brilliance with elevating quality while minimizing costs for maximum value.
-                        </div>
-                    </div>
-                    <div class="box-icon s2 d-invert p-small mb20 wow fadeInL fadeInLeft" data-wow-delay="1.25s">
-                        <i class="fa bg-color fa-map-pin"></i>
-                        <div class="d-inner">
-                            <h4>Free Pick-Up & Drop-Off</h4>
-                            Enjoy free pickup and drop-off services, adding an extra layer of ease to your car rental experience.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    @await Component.InvokeAsync("OurFeature")
 
     <section class="text-light jarallax">
         <img src="~/assets/images/background/2.jpg" class="jarallax-img" alt="">
@@ -569,35 +521,7 @@
         </div>
     </section>
 
-    <section class="text-light jarallax" aria-label="section">
-        <img src="~/assets/images/background/3.jpg" alt="" class="jarallax-img">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-light">
-                    <div class="container-timeline">
-                        <ul>
-                            <li>
-                                <h4>Choose a vehicle</h4>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore</p>
-                            </li>
-                            <li>
-                                <h4>Pick location &amp; date</h4>
-                                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla</p>
-                            </li>
-                            <li>
-                                <h4>Make a booking</h4>
-                                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo</p>
-                            </li>
-                            <li>
-                                <h4>Sit back &amp; relax</h4>
-                                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    @await Component.InvokeAsync("Process")
 
     <section id="section-news">
         <div class="container">
@@ -668,117 +592,8 @@
         </div>
     </section>
 
-    <section id="section-testimonials" class="no-top no-bottom">
-        <div class="container-fluid">
-            <div class="row g-2 p-2 align-items-center">
+    @await Component.InvokeAsync("Testimonial")
 
-                <div class="col-md-4">
-                    <div class="de-image-text">
-                        <div class="d-text">
-                            <div class="d-quote id-color"><i class="fa fa-quote-right"></i></div>
-                            <h4>Excellent Service! Car Rent Service!</h4>
-                            <blockquote>
-                                I have been using Rentaly for my Car Rental needs for over 5 years now. I have never had any problems with their service. Their customer support is always responsive and helpful. I would recommend Rentaly to anyone looking for a reliable Car Rental provider.
-                                <span class="by">Stepanie Hutchkiss</span>
-                            </blockquote>
-                        </div>
-                        <img src="~/assets/images/testimonial/1.jpg" class="img-fluid" alt="">
-                    </div>
-                </div>
-
-
-                <div class="col-md-4">
-                    <div class="de-image-text">
-                        <div class="d-text">
-                            <div class="d-quote id-color"><i class="fa fa-quote-right"></i></div>
-                            <h4>Excellent Service! Car Rent Service!</h4>
-                            <blockquote>
-                                We have been using Rentaly for our trips needs for several years now and have always been happy with their service. Their customer support is Excellent Service! and they are always available to help with any issues we have. Their prices are also very competitive.
-                                <span class="by">Jovan Reels</span>
-                            </blockquote>
-                        </div>
-                        <img src="~/assets/images/testimonial/2.jpg" class="img-fluid" alt="">
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="de-image-text">
-                        <div class="d-text">
-                            <div class="d-quote id-color"><i class="fa fa-quote-right"></i></div>
-                            <h4>Excellent Service! Car Rent Service!</h4>
-                            <blockquote>
-                                Endorsed by industry experts, Rentaly is the Car Rental solution you can trust. With years of experience in the field, we provide fast, reliable and secure Car Rental services.
-                                <span class="by">Kanesha Keyton</span>
-                            </blockquote>
-                        </div>
-                        <img src="~/assets/images/testimonial/3.jpg" class="img-fluid" alt="">
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="section-faq">
-        <div class="container">
-            <div class="row">
-                <div class="col text-center">
-                    <h2>Have Any Questions?</h2>
-                    <div class="spacer-20"></div>
-                </div>
-            </div>
-            <div class="row g-custom-x">
-                <div class="col-md-6 wow fadeInUp">
-                    <div class="accordion secondary">
-                        <div class="accordion-section">
-                            <div class="accordion-section-title" data-tab="#accordion-1">
-                                How do I get started with Car Rental?
-                            </div>
-                            <div class="accordion-section-content" id="accordion-1">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                            <div class="accordion-section-title" data-tab="#accordion-2">
-                                Can I rent a car with a debit card??
-                            </div>
-                            <div class="accordion-section-content" id="accordion-2">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                            <div class="accordion-section-title" data-tab="#accordion-3">
-                                What kind of Car Rental do I need?
-                            </div>
-                            <div class="accordion-section-content" id="accordion-3">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 wow fadeInUp">
-                    <div class="accordion secondary">
-                        <div class="accordion-section">
-                            <div class="accordion-section-title" data-tab="#accordion-b-4">
-                                What is a rental car security deposit?
-                            </div>
-                            <div class="accordion-section-content" id="accordion-b-4">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                            <div class="accordion-section-title" data-tab="#accordion-b-5">
-                                Can I cancel or modify my reservation?
-                            </div>
-                            <div class="accordion-section-content" id="accordion-b-5">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                            <div class="accordion-section-title" data-tab="#accordion-b-6">
-                                Is it possible to extend my rental period?
-                            </div>
-                            <div class="accordion-section-content" id="accordion-b-6">
-                                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    @await Component.InvokeAsync("Faq")
 
 </div>
