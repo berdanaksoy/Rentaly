@@ -1,0 +1,43 @@
+﻿@using Rentaly.DtoLayer.AboutDtos
+@model ResultAboutDto
+
+<section class="text-light jarallax">
+    <img src="@Model.ImageUrl" class="jarallax-img" alt="">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 wow fadeInRight">
+                <h2>@Model.Title</h2>
+            </div>
+            <div class="col-lg-6 wow fadeInLeft">
+                @Model.Description
+            </div>
+        </div>
+        <div class="spacer-double"></div>
+        <div class="row text-center">
+            <div class="col-md-3 col-sm-6 mb-sm-30">
+                <div class="de_count transparent text-light wow fadeInUp">
+                    <h3 class="timer" data-to="@Model.CompletedOrderCount" data-speed="3000">0</h3>
+                    Tamamlanan Kiralama
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-sm-30">
+                <div class="de_count transparent text-light wow fadeInUp">
+                    <h3 class="timer" data-to="@Model.HappyCustomerCount" data-speed="3000">0</h3>
+                    Mutlu Müşteri
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-sm-30">
+                <div class="de_count transparent text-light wow fadeInUp">
+                    <h3 class="timer" data-to="@Model.CarCount" data-speed="3000">0</h3>
+                    Araç Filosu
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-sm-30">
+                <div class="de_count transparent text-light wow fadeInUp">
+                    <h3 class="timer" data-to="@Model.YearsOfExperience" data-speed="3000">0</h3>
+                    Yıllık Tecrübe
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
