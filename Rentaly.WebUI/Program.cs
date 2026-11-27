@@ -1,4 +1,7 @@
+using Microsoft.Extensions.WebEncoders;
 using Rentaly.BusinessLayer.Container;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +19,11 @@ builder.Services.AddControllersWithViews(options =>
         .SetValueIsInvalidAccessor(value => $"'{value}' geçersiz.");
     options.ModelBindingMessageProvider
         .SetMissingBindRequiredValueAccessor(field => $"{field} alanı gönderilmedi.");
+});
+
+builder.Services.Configure<WebEncoderOptions>(options =>
+{
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All);
 });
 
 var app = builder.Build();

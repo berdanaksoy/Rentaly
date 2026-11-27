@@ -21,7 +21,7 @@ namespace Rentaly.BusinessLayer.ValidationRules.TestimonialValidations
             RuleFor(x => x.Comment)
                 .NotEmpty().WithMessage(ErrorMessages.TestimonialCommentRequired)
                 .MinimumLength(20).WithMessage(ErrorMessages.TestimonialCommentLength)
-                .MaximumLength(1000).WithMessage(ErrorMessages.TestimonialCommentLength);
+                .MaximumLength(250).WithMessage(ErrorMessages.TestimonialCommentLength);
             RuleFor(x => x.ImageUrl)
                 .NotEmpty().WithMessage(ErrorMessages.TestimonialImageRequired)
                 .MaximumLength(300).WithMessage(ErrorMessages.TestimonialImageLength);

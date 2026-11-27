@@ -57,7 +57,8 @@ namespace Rentaly.WebUI.Areas.Admin.Controllers
             var value = await _testimonialService.TGetByIdAsync(id);
             if (value is null)
                 return NotFound();
-            return View(value);
+            var dto = _mapper.Map<UpdateTestimonialDto>(value);
+            return View(dto);
         }
 
         [HttpPost]

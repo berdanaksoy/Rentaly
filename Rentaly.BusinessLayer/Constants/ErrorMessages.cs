@@ -81,7 +81,7 @@
         public const string TestimonialTitleRequired = "Ünvan boş bırakılamaz.";
         public const string TestimonialTitleLength = "Ünvan 2-100 karakter arasında olmalıdır.";
         public const string TestimonialCommentRequired = "Yorum boş bırakılamaz.";
-        public const string TestimonialCommentLength = "Yorum 20-1000 karakter arasında olmalıdır.";
+        public const string TestimonialCommentLength = "Yorum 20-250 karakter arasında olmalıdır.";
         public const string TestimonialImageRequired = "Fotoğraf boş bırakılamaz.";
         public const string TestimonialImageLength = "Görsel adresi en fazla 300 karakter olabilir.";
         public const string AboutIdRequired = "Geçerli bir kayıt seçilmelidir.";
