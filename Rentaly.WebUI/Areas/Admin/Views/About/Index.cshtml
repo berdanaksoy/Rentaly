@@ -31,18 +31,18 @@ else
                 <img src="@Model.ImageUrl" alt="Hakkımızda" class="img-fluid rounded" />
             </div>
 
-            <div class="col-md-7">
-                <h6 class="text-muted small">Başlık</h6>
-                <p class="fw-medium">@Model.Title</p>
+            <dl class="mb-0">
+                <dt class="detail-label mb-1">Başlık</dt>
+                <dd class="mb-3">@Model.Title</dd>
 
-                <h6 class="text-muted small">Açıklama</h6>
-                <p class="text-muted">@Model.Description</p>
-            </div>
+                <dt class="detail-label mb-1">Açıklama</dt>
+                <dd class="mb-0">@Model.Description</dd>
+            </dl>
         </div>
 
         <hr class="my-4" />
 
-        <h6 class="text-muted small mb-3">İstatistikler</h6>
+        <h6 class="fw-semibold text-body-emphasis mb-3">İstatistikler</h6>
         <div class="row g-3 text-center">
             <div class="col-6 col-md-3">
                 <div class="border rounded p-3">

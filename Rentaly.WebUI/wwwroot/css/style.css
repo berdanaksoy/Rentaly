@@ -1127,7 +1127,8 @@ a {
     flex-shrink: 0;
 }
 
-.form-label {
+.form-label,
+.detail-label {
     font-size: .875rem;
     font-weight: 600;
     color: var(--bs-emphasis-color);
