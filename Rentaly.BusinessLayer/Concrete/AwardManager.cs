@@ -45,7 +45,7 @@ namespace Rentaly.BusinessLayer.Concrete
         {
             var values = await _awardDal.GetListAsync();
             var dtos = _mapper.Map<List<ResultAwardDto>>(values);
-            return dtos.OrderBy(x => x.Year).ToList();
+            return dtos.OrderByDescending(x => x.Year).ThenBy(x => x.Title).ToList();
         }
 
         public async Task TInsertAsync(CreateAwardDto dto)

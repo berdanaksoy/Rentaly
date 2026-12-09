@@ -1,0 +1,27 @@
+﻿@using Rentaly.DtoLayer.AwardDtos
+@model List<ResultAwardDto>
+
+<section id="section-awards">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 text-center">
+                <h2>Ödüllerimiz</h2>
+                <p>Hizmet kalitemiz ve müşteri memnuniyetimiz, yıllar içinde aldığımız ödüllerle tescillendi.</p>
+                <div class="spacer-20"></div>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            @foreach (var item in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="award-card">
+                        <img src="@item.ImageUrl" alt="">
+                        <span class="award-year bg-color">@item.Year</span>
+                        <h5>@item.Title</h5>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
