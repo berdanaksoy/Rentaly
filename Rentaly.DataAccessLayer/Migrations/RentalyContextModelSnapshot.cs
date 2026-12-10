@@ -126,13 +126,18 @@ namespace Rentaly.DataAccessLayer.Migrations
 
                     b.Property<string>("BrandName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.HasKey("BrandId");
+
+                    b.HasIndex("BrandName")
+                        .IsUnique();
 
                     b.ToTable("Brands");
                 });
