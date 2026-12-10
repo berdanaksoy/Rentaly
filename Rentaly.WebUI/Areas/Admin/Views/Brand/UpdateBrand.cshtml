@@ -13,13 +13,13 @@
 
         <div class="mb-3">
             <label asp-for="BrandName" class="form-label">Marka Adı</label>
-            <input asp-for="BrandName" class="form-control" />
+            <input asp-for="BrandName" class="form-control" maxlength="50" />
             <span asp-validation-for="BrandName" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="ImageUrl" class="form-label">Görsel URL</label>
-            <input asp-for="ImageUrl" class="form-control" />
+            <input asp-for="ImageUrl" class="form-control" maxlength="300" />
             <span asp-validation-for="ImageUrl" class="text-danger"></span>
         </div>
 

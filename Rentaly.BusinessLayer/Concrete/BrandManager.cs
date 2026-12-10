@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using FluentValidation;
-using Microsoft.EntityFrameworkCore;
 using Rentaly.BusinessLayer.Abstract;
 using Rentaly.BusinessLayer.Exceptions;
 using Rentaly.DataAccessLayer.Abstract;
@@ -44,6 +43,7 @@ namespace Rentaly.BusinessLayer.Concrete
 
         public async Task TInsertAsync(CreateBrandDto dto)
         {
+            dto.BrandName = NormalizeBrandName(dto.BrandName);
             await _createValidator.ValidateOrThrowAsync(dto);
 
             var value = _mapper.Map<Brand>(dto);
@@ -54,6 +54,7 @@ namespace Rentaly.BusinessLayer.Concrete
 
         public async Task TUpdateAsync(UpdateBrandDto dto)
         {
+            dto.BrandName = NormalizeBrandName(dto.BrandName);
             await _updateValidator.ValidateOrThrowAsync(dto);
 
             var value = await _brandDal.GetByIdAsync(dto.BrandId);
@@ -74,6 +75,11 @@ namespace Rentaly.BusinessLayer.Concrete
 
             await _brandDal.DeleteAsync(id);
             await SaveAsync();
+        }
+
+        private static string NormalizeBrandName(string? brandName)
+        {
+            return brandName?.Trim() ?? string.Empty;
         }
     }
 }

@@ -27,6 +27,8 @@
         public const string BrandNameRequired = "Marka adı boş geçilemez.";
         public const string BrandNameLength = "Marka adı 2-50 karakter arasında olmalıdır.";
         public const string BrandImageUrlRequired = "Marka görseli boş geçilemez.";
+        public const string BrandNameAlreadyExists = "Bu ad ile kayıtlı bir marka zaten var.";
+        public const string BrandImageUrlLength = "Görsel adresi en fazla 300 karakter olabilir.";
         public const string CategoryNameRequired = "Kategori adı boş geçilemez.";
         public const string CategoryNameLength = "Kategori adı 2-50 karakter arasında olmalıdır.";
         public const string CarModelNameRequired = "Model adı boş geçilemez.";
