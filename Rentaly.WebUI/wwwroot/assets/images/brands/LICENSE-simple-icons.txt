@@ -1,0 +1,4 @@
+﻿bmw.svg, toyota.svg, volkswagen.svg
+Kaynak: Simple Icons (https://simpleicons.org), koleksiyon lisansı CC0 1.0.
+Logolar ilgili şirketlerin tescilli markalarıdır; burada yalnızca filodaki
+araçların markasını göstermek için kullanılır.
