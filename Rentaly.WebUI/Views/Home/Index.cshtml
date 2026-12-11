@@ -50,7 +50,7 @@
                             <div class="row">
                                 <div class="col-lg-6 mb20">
                                     <h5>Pick Up Location</h5>
-                                    <input type="text" name="PickupLocation" onfocus="geolocate()" placeholder="Enter your pickup location" id="autocomplete" autocomplete="off" class="form-control">
+                                    <input type="text" name="PickupLocation" onfocus=geolocate() placeholder="Enter your pickup location" id="autocomplete" autocomplete="off" class="form-control">
 
                                     <div class="jls-address-preview jls-address-preview--hidden">
                                         <div class="jls-address-preview__header">
@@ -60,7 +60,7 @@
 
                                 <div class="col-lg-6 mb20">
                                     <h5>Drop Off Location</h5>
-                                    <input type="text" name="DropoffLocation" onfocus="geolocate()" placeholder="Enter your dropoff location" id="autocomplete2" autocomplete="off" class="form-control">
+                                    <input type="text" name="DropoffLocation" onfocus=geolocate() placeholder="Enter your dropoff location" id="autocomplete2" autocomplete="off" class="form-control">
 
                                     <div class="jls-address-preview jls-address-preview--hidden">
                                         <div class="jls-address-preview__header">
@@ -489,5 +489,7 @@
     @await Component.InvokeAsync("Testimonial")
 
     @await Component.InvokeAsync("Faq")
+
+    @await Component.InvokeAsync("Brand")
 
 </div>
