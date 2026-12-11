@@ -27,8 +27,8 @@ namespace Rentaly.BusinessLayer.Concrete
         public async Task<List<ResultBrandDto>> TGetListAsync()
         {
             var values = await _brandDal.GetListAsync();
-
-            return _mapper.Map<List<ResultBrandDto>>(values);
+            var dtos = _mapper.Map<List<ResultBrandDto>>(values);
+            return dtos.OrderBy(b => b.BrandName).ToList();
         }
 
         public async Task<GetBrandByIdDto?> TGetByIdAsync(int id)
