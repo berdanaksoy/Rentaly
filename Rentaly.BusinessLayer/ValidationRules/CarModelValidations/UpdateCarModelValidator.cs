@@ -16,6 +16,10 @@ namespace Rentaly.BusinessLayer.ValidationRules.CarModelValidations
                 .MinimumLength(2).WithMessage(ErrorMessages.CarModelNameLength)
                 .MaximumLength(60).WithMessage(ErrorMessages.CarModelNameLength);
 
+            RuleFor(x => x.ImageUrl)
+                .NotEmpty().WithMessage(ErrorMessages.CarModelImageUrlRequired)
+                .MaximumLength(300).WithMessage(ErrorMessages.CarModelImageUrlLength);
+
             RuleFor(x => x.BrandId)
                 .GreaterThan(0).WithMessage(ErrorMessages.CarModelBrandRequired);
 

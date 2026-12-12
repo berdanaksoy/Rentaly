@@ -10,6 +10,8 @@ namespace Rentaly.DataAccessLayer.Configurations
         {
             builder.Property(x => x.ModelName).IsRequired().HasMaxLength(60);
 
+            builder.Property(x => x.ImageUrl).IsRequired().HasMaxLength(300);
+
             builder.HasOne(x => x.Brand)
                 .WithMany(x => x.CarModels)
                 .HasForeignKey(x => x.BrandId)

@@ -229,6 +229,11 @@ namespace Rentaly.DataAccessLayer.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<int>("MinimumLicenseYears")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
