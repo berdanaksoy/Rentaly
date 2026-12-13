@@ -54,5 +54,10 @@ namespace Rentaly.DataAccessLayer.RepositoryDesignPattern
         {
             return await _context.Set<T>().AnyAsync(filter);
         }
+
+        public async Task<int> CountAsync(Expression<Func<T, bool>> filter)
+        {
+            return await _context.Set<T>().CountAsync(filter);
+        }
     }
 }
