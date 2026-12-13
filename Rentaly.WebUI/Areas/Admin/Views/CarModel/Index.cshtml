@@ -25,6 +25,7 @@
                         <th>Marka</th>
                         <th>Kategori</th>
                         <th>Min. Ehliyet</th>
+                        <th>Ana Sayfa</th>
                         <th class="text-end">İşlemler</th>
                     </tr>
                 </thead>
@@ -36,6 +37,16 @@
                             <td><span class="badge text-bg-secondary">@item.BrandName</span></td>
                             <td>@item.CategoryName</td>
                             <td>@item.MinimumLicenseYears yıl</td>
+                            <td>
+                                @if (item.IsFeatured)
+                                {
+                                    <span class="badge text-bg-success">Öne çıkan · @item.DisplayOrder</span>
+                                }
+                                else
+                                {
+                                    <span class="text-body-secondary">—</span>
+                                }
+                            </td>
                             <td class="text-end">
                                 <a asp-action="UpdateCarModel" asp-route-id="@item.CarModelId"
                                    class="btn btn-sm btn-outline-primary">Düzenle</a>

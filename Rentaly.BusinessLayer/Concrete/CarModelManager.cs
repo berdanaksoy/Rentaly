@@ -53,6 +53,8 @@ namespace Rentaly.BusinessLayer.Concrete
 
         public async Task TInsertAsync(CreateCarModelDto dto)
         {
+            dto.DisplayOrder = NormalizeDisplayOrder(dto.IsFeatured, dto.DisplayOrder);
+
             await _createValidator.ValidateOrThrowAsync(dto);
 
             var value = _mapper.Map<CarModel>(dto);
@@ -63,6 +65,8 @@ namespace Rentaly.BusinessLayer.Concrete
 
         public async Task TUpdateAsync(UpdateCarModelDto dto)
         {
+            dto.DisplayOrder = NormalizeDisplayOrder(dto.IsFeatured, dto.DisplayOrder);
+
             await _updateValidator.ValidateOrThrowAsync(dto);
 
             var value = await _carModelDal.GetByIdAsync(dto.CarModelId);
@@ -72,6 +76,11 @@ namespace Rentaly.BusinessLayer.Concrete
 
             _mapper.Map(dto, value);
             await SaveAsync();
+        }
+
+        private static int NormalizeDisplayOrder(bool isFeatured, int displayOrder)
+        {
+            return isFeatured ? displayOrder : 0;
         }
     }
 }

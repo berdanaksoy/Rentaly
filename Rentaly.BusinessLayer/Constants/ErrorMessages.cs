@@ -36,6 +36,8 @@
         public const string CarModelBrandRequired = "Marka seçilmelidir.";
         public const string CarModelImageUrlRequired = "Model görseli boş geçilemez.";
         public const string CarModelImageUrlLength = "Görsel adresi en fazla 300 karakter olabilir.";
+        public const string CarModelFeaturedLimit = "En fazla {0} model öne çıkarılabilir.";
+        public const string CarModelDisplayOrderRequired = "Öne çıkan modelin sırası 1 veya daha büyük olmalıdır.";
         public const string CarPlateRequired = "Plaka boş geçilemez.";
         public const string CarVinRequired = "Şasi numarası boş geçilemez.";
         public const string CarVinLength = "Şasi numarası 17 karakter olmalıdır.";
